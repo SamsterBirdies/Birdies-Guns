@@ -6,6 +6,7 @@ if active then
 		moonfog.EMPDuration = 0.2
 		moonfog.EMPRadius = 50
 		moonfog.Projectile.Root.Sprite = "sbfog_blue"
+		moonfog.Projectile.Root.Additive = true
 		if sb_EXPLOSIONS_path then
 			moonfog.Projectile.Root.ChildrenInFront =
 			{{
@@ -26,6 +27,7 @@ if active then
 	flamingmoonfog.EMPDuration = 0.2
 	flamingmoonfog.EMPRadius = 50
 	flamingmoonfog.Projectile.Root.Sprite = "sbfog_yellow"
+	flamingmoonfog.Projectile.Root.Additive = true
 	end
 	local flamingmoonfog = FindProjectile("vacuumsbfog")
 	if flamingmoonfog then
@@ -33,6 +35,7 @@ if active then
 	flamingmoonfog.EMPDuration = 0.2
 	flamingmoonfog.EMPRadius = 50
 	flamingmoonfog.Projectile.Root.Sprite = "sbfog_green"
+	flamingmoonfog.Projectile.Root.Additive = true
 	end
 	local bigminigun = FindProjectile("sbbigminigun")
 	if bigminigun then

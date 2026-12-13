@@ -902,7 +902,7 @@ table.insert(Sprites,
 		Name = "sbfog_blue",
 		States =
 		{
-			Normal = { Frames = { { texture = "effects/media/steam", colour = { 0.65, 0.85, 1.0, 1.0 } }, mipmap = true, }, },
+			Normal = { Frames = { { texture = "effects/media/steam", colour = { 0.2, 0.45, 1, 0.8 } }, mipmap = true, }, },
 			Normal_halloween = { Frames = { { texture = path .. "/effects/media/fog_ghost", colour = { 0.65, 0.85, 1.0, 1.0 } }, mipmap = true, }, EventTag = "_halloween"},
 			Idle = Normal,
 		},
@@ -1402,7 +1402,6 @@ table.insert(Projectiles,
 			{ SaveName = "weapon", Direct = 1.00, Splash = 0.0 },
 		},
 })
-ChainAllEffects(FindProjectile("sbrmhe"), "Impact", path .. "/effects/impact_bells.lua", nil, "_christmas")
 --single use rocket section---------------------------------------------------------------
 table.insert(Projectiles,
 {
@@ -3777,7 +3776,7 @@ MakeEMPVersion('sbheshotgun', 1.1, 0.5, 'effects/emp_trail_generic.lua', 75, "ef
 MakeEMPVersion('sbquadcannon', 1.1, 1.5, 'effects/emp_trail_generic.lua', 150, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
 MakeEMPVersion('sbssm', 1.1, 3, 'effects/emp_trail_generic.lua', 150, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
 MakeEMPVersion('sbssmfire', 1.1, 3, 'effects/emp_trail_generic.lua', 150, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
-MakeEMPVersion('sbfog', 1.1, 20, path .. "/effects/empty.lua", 25, nil, "mods/weapon_pack/effects/impact_emp_medium.lua")
+MakeEMPVersion('sbfog', 1.1, 20, path .. "/effects/empty.lua", 25, nil, "effects/energy_shield_ricochet.lua")
 	local sbempfogfind = FindProjectile("emp_beamsbfog") 
 	if sbempfogfind then 
 		sbempfogfind.Projectile.Root.Sprite = "sbfog_blue"

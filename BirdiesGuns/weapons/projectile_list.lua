@@ -1377,37 +1377,32 @@ table.insert(Projectiles,
 		{
 			Impact =
 			{
-				["device"] = "effects/missile_structure_hit.lua",
-				["antiair"] = "effects/missile_structure_hit.lua",
 				["foundations"] = "effects/missile_ground_hit.lua",
 				["rocks01"] = "effects/missile_ground_hit.lua",
-				["shield"] = "effects/missile_structure_hit.lua",
 				["default"] = "effects/missile_structure_hit.lua",
 			},
 			Deflect =
 			{
-				["armour"] = "effects/armor_ricochet.lua",
-				["door"] = "effects/armor_ricochet.lua",
-				["shield"] = "effects/energy_shield_ricochet.lua",
 			},
 		},
-		--[[Effects_christmas =
+		Effects_christmas =
 		{
 			Impact =
 			{
-				["device"] = path .. "/effects/impact_he_xmas.lua",
-				["antiair"] = path .. "/effects/impact_he_xmas.lua",
-				["foundations"]= path .. "/effects/impact_he_xmas.lua",
-				["rocks01"]= path .. "/effects/impact_he_xmas.lua",
-				["shield"] = path .. "/effects/impact_he_xmas.lua",
-				["default"] = path .. "/effects/impact_he_xmas.lua",
+				["foundations"]= "effects/missile_ground_hit.lua",
+				["rocks01"]= "effects/missile_ground_hit.lua",
+				["default"] = "effects/missile_structure_hit.lua",
 			},
-		},]]
+			Deflect =
+			{
+			},
+		},
 		DamageMultiplier =
 		{
 			{ SaveName = "weapon", Direct = 1.00, Splash = 0.0 },
 		},
 })
+ChainAllEffects(FindProjectile("sbrmhe"), "Impact", path .. "/effects/impact_bells.lua", nil, "_christmas")
 --single use rocket section---------------------------------------------------------------
 table.insert(Projectiles,
 {
@@ -3396,7 +3391,7 @@ if tanyageminicheck then
 	MakeGeminiVersion("sbdrone", 0.6)
 	end
 --endos emp beam
-local endosempbeamcheck = FindProjectile("empbeam")
+--[[local endosempbeamcheck = FindProjectile("empbeam")
 if endosempbeamcheck then
 	MakeEMPVersion("sbfirerocket", 1.25, "blue_trail", 150, 7, EAModPath)
 	MakeEMPVersion("sbbigminigun", 1.25, "blue_trail", 150, 4, EAModPath)
@@ -3415,7 +3410,7 @@ if endosempbeamcheck then
 	MakeEMPVersion("sbdownmortar2", 1.25, "blue_trail", 50, 5, EAModPath)
 	MakeEMPVersion("sbdowncannon", 1.25, "blue_trail", 100, 3, EAModPath)
 	MakeEMPVersion("sbdrone", 1.25, "blue_trail", 100, 3, EAModPath)
-end
+end]]
 
 --//VACUUM BEAM START//--
 
@@ -3494,7 +3489,7 @@ MakeVacuumVersion("sbsaw", "vacuumtrail", 10000, 650000)
 		vacuumsbsawarmour = { Projectile = { Count = 1, Type = "vacuumsbsawarmour", StdDev = 0.0}, Splash = false, Terminate = true, Offset = -5, }
 		local sbsawfind = FindProjectile("vacuumsbsaw") if sbsawfind then sbsawfind.Effects.Impact.bracing = vacuumsbsawwood end
 		local sbsawwoodfind = FindProjectile("vacuumsbsawwood") if sbsawwoodfind then sbsawwoodfind.Effects.Impact.default = vacuumsbsawarmour end
-MakeVacuumVersion("sbrailgun", "vacuumtrailsmall", 1800000)
+--MakeVacuumVersion("sbrailgun", "vacuumtrailsmall", 1800000)
 --vacuumbeamversions_helicopters
 
 --vacuumbeamversions_moonshot
@@ -3727,20 +3722,20 @@ sbflametrailsmall = "mods/weapon_pack/effects/flaming_sniper_trail.lua"
 	table.insert(Projectiles, flamingProjectile)
 end]]
 function sbMakeFlamingVersion(saveName, damageBoost, maxAge, trailEffect, incendiaryRadius, flareEffect, expireEffect)
-	MakeFlamingVersion(saveName, damageBoost, maxAge, path .. "/effects/" .. trailEffect .. ".lua", incendiaryRadius, flareEffect, expireEffect)
+	MakeFlamingVersion(saveName, damageBoost, maxAge, "mods/weapon_pack/effects/" .. trailEffect .. ".lua", incendiaryRadius, flareEffect, expireEffect)
 end
 --flaming versions
 --MakeFlamingVersion(saveName, damageBoost, maxAge, trailEffect, incendiaryRadius, flareEffect, expireEffect)
 sbMakeFlamingVersion("sbfirerocket", 1.3, 3.5, "flaming_trail", 125, nil, missileStructureHit)
 sbMakeFlamingVersion("sbarrow", 1.3, 0.3, "flaming_sniper_trail", 50, nil, nil)
 sbMakeFlamingVersion("sbarrowr", 1.3, 1.25, "flaming_sniper_trail", 70, nil, genericFlamingExpire)
-sbMakeFlamingVersion("sbbigminigun", 1.15, 0.1, "flaming_trail", 40, nil, nil)
+sbMakeFlamingVersion("sbbigminigun", 1.15, 0.2, "flaming_trail", 40, nil, nil)
 sbMakeFlamingVersion("sbroofgunner", 1.5, 0.2, "flaming_sniper_trail", nil, smallArmsFlare)
 sbMakeFlamingVersion("sbroofminigun", 1.5, 0.2,"flaming_sniper_trail", nil, smallArmsFlare)
 sbMakeFlamingVersion("sbdowngunner", 1.5, 0.2, "flaming_sniper_trail", nil, smallArmsFlare)
 sbMakeFlamingVersion("sbdownminigun", 1.5, 0.2, "flaming_sniper_trail", nil, smallArmsFlare)
 sbMakeFlamingVersion("sbheshotgun", 1.25, 0.2, "flaming_sniper_trail", nil, smallArmsFlare)
-sbMakeFlamingVersion("sbquadcannon", 1.25, 0.1, "flaming_trail", 50, nil, nil)
+sbMakeFlamingVersion("sbquadcannon", 1.25, 0.4, "flaming_trail", 50, nil, nil)
 sbMakeFlamingVersion("sbssm", 1.25, 5, "flaming_trail", 80, nil, genericFlamingExpire )
 sbMakeFlamingVersion("sbssmfire", 1.3, 10, "flaming_trail", 120, nil, genericFlamingExpire )
 sbMakeFlamingVersion("sbfog", 1.0, 20, "empty", 0, nil, nil)
@@ -3771,7 +3766,35 @@ sbMakeFlamingVersion("sboildrumprojectile", 1.3, 0.1, "flaming_trail", 125, nil,
 sbMakeFlamingVersion("sboildrumprojectileshock", 1.3, 0.1, "flaming_trail", 125, nil, missileStructureHit)
 sbMakeFlamingVersion("sbdrone", 1.3, 0.1, "flaming_trail", 125, nil, missileStructureHit)
 sbMakeFlamingVersion("sbrailgun", 1.0, 0.3, "flaming_sniper_trail", 80, nil, nil)
-sbMakeFlamingVersion("sbrailgunweak", 1.0, 0.3, "flaming_sniper_trail", 80, nil, nil)
+sbMakeFlamingVersion("sbrailgunweak", 1.0, 0.4, "flaming_sniper_trail", 80, nil, nil)
+--MakeEMPVersion
+local impactemp = "mods/weapon_pack/effects/impact_emp.lua"
+--MakeEMPVersion(saveName, damageBoost, maxAge, trailEffect, minRadius, flareEffect, expireEffect, beamSaveName, keepAge, empDuration, effectFlagsBase)
+MakeEMPVersion('sbfirerocket', 1.2, 2, 'effects/emp_trail_generic.lua', nil, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
+MakeEMPVersion('sbarrowr', 1.2, 1.25, 'effects/emp_trail_generic.lua', 150, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
+MakeEMPVersion('sbbigminigun', 1.2, 0.3, 'effects/emp_trail_generic.lua', 100, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
+MakeEMPVersion('sbheshotgun', 1.1, 0.5, 'effects/emp_trail_generic.lua', 75, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
+MakeEMPVersion('sbquadcannon', 1.1, 1.5, 'effects/emp_trail_generic.lua', 150, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
+MakeEMPVersion('sbssm', 1.1, 3, 'effects/emp_trail_generic.lua', 150, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
+MakeEMPVersion('sbssmfire', 1.1, 3, 'effects/emp_trail_generic.lua', 150, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
+MakeEMPVersion('sbfog', 1.1, 20, path .. "/effects/empty.lua", 25, nil, "mods/weapon_pack/effects/impact_emp_medium.lua")
+	local sbempfogfind = FindProjectile("emp_beamsbfog") 
+	if sbempfogfind then 
+		sbempfogfind.Projectile.Root.Sprite = "sbfog_blue"
+		sbempfogfind.Projectile.Root.Additive = true
+	end
+MakeEMPVersion('sbrmfire', 1.2, 3, 'effects/emp_trail_generic.lua', 270, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp.lua")
+MakeEMPVersion('sbrmhe', 1.2, 3, 'effects/emp_trail_generic.lua', 270, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp.lua")
+MakeEMPVersion('sbsurhe', 1.2, 3, 'effects/emp_trail_generic.lua', 240, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp.lua")
+MakeEMPVersion('sbsurfire', 1.2, 3, 'effects/emp_trail_generic.lua', 240, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp.lua")
+MakeEMPVersion('sbmolotov', 1.1, 1, 'effects/emp_trail_generic.lua', 85, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
+MakeEMPVersion('sbgrenade', 1.25, 1, 'effects/emp_trail_generic.lua', 100, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
+MakeEMPVersion('sbdownmortar', 1, 2, 'effects/emp_trail_generic.lua', 100, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
+MakeEMPVersion("sbdownmortar2", 1, 2, "effects/emp_trail_generic.lua", 130, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp_medium.lua")
+MakeEMPVersion('sbdowncannon', 1.25, 0.5, 'effects/emp_trail_generic.lua', 250, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp.lua")
+MakeEMPVersion('sbrailgun', 1.25, 0.3, 'effects/emp_trail_generic.lua', 250, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp.lua")
+MakeEMPVersion('sbrailgunweak', 1.25, 0.4, 'effects/emp_trail_generic.lua', 250, "effects/emp_flare.lua", "mods/weapon_pack/effects/impact_emp.lua")
+
 
 --armored versions
 MakeArmouredVersion("sbsuremp", path .. "/weapons/sbsur/armorprojectileemp", "effects/missile_armor_debris.lua")
@@ -3897,6 +3920,18 @@ RegisterApplyMod(function()
 			Sprite = "sbfogvacuum_bloom",
 			Additive = true,
 			Scale = 10,
+		}}
+		local empfog = FindProjectile("emp_beamsbfog")
+		empfog.Projectile.Root.ChildrenInFront =
+		{{
+			Name = "Bloom",
+			Angle = 0,
+			Offset = { 0, 0 },
+			Pivot = { 0, 0 },
+			PivotOffset = { 0, 0 },
+			Sprite = "sbfogemp_bloom",
+			Additive = true,
+			Scale = 11,
 		}}
 	end
 	for k, v in pairs(Projectiles) do

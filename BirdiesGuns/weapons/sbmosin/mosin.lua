@@ -119,12 +119,12 @@ Sprites =
 			{
 				Frames =
 				{
-					{ texture = path .. "/weapons/sbmosin/lhand.dds", colour = {255,255,255,0}, duration = 0.8},
+					{ texture = path .. "/weapons/sbmosin/lhand.dds", colour = {1,1,1,0}, duration = 0.8},
 					{ texture =  path .. "/weapons/sbmosin/lhand1.dds", },
 					{ texture =  path .. "/weapons/sbmosin/lhand2.dds", duration = 0.12},
 					{ texture =  path .. "/weapons/sbmosin/lhand3.dds", },
 					{ texture =  path .. "/weapons/sbmosin/lhand4.dds", duration = 0.12},
-					{ texture =  path .. "/weapons/sbmosin/lhand.dds", duration = 0.24, colour = {255,255,255,0}},
+					{ texture =  path .. "/weapons/sbmosin/lhand.dds", duration = 0.24, colour = {1,1,1,0}},
 					{ texture = path .. "/weapons/sbmosin/lhand.dds", duration = 120},
 					mipmap = true,
 					duration = 0.08,

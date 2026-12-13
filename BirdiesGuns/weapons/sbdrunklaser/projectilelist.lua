@@ -7,6 +7,10 @@ function MakeDrunkVersion(saveName)
 	if projectile.sbModifiedVersion then return end
 	-- beam type projectiles can't be drunk
 	if projectile.ProjectileType == "beam" then return end
+	-- dont create drunk versions of flaming emp or vacuum versions. future work
+	--if saveName.sub(1, 7) == "flaming" then return end
+	--if saveName.sub(1, 8) == "emp_beam" then return end
+	--if saveName.sub(1, 6) == "vacuum" then return end
 
 	if not projectile.Effects then projectile.Effects = {} end
 	if not projectile.Effects.Impact then projectile.Effects.Impact = {} end
@@ -21,6 +25,7 @@ function MakeDrunkVersion(saveName)
 		Splash = false,
 		Terminate = true,
 		KeepLifespan = true,
+		KeepHitpointLoss = true,
 		PosT = 1,
 		Offset = 0,
 		Projectile = { Count = 1, Type = "drunk" .. saveName, StdDev = 0 }, 
@@ -81,7 +86,10 @@ function MakeDrunkVersion(saveName)
 	
 	local sbDuplicatedDrunkCheck = FindProjectile(drunkProjectile.SaveName)
 	if not sbDuplicatedDrunkCheck then
-	table.insert(Projectiles, drunkProjectile)
+		table.insert(Projectiles, drunkProjectile)
+		--SimpleProjectileConversion('sbdrunklaser', "flaming" .. saveName, "drunk" .. saveName, nil)
+		--SimpleProjectileConversion('sbdrunklaser', "emp_beam" .. saveName, "drunk" .. saveName, nil)
+		--SimpleProjectileConversion('sbdrunklaser', "vacuum" .. saveName, "drunk" .. saveName, nil)
 	else
 	--Log("Drunk projectile already exists! Abort drunk projectile creation")
 	end

@@ -13,7 +13,7 @@ function MakeVacuumVersion(saveName, trailEffect, impact, splashforce, customPat
 	if projectile.CollidesWithBeams == nil then
 		projectile.CollidesWithBeams = true
 	end
-	projectile.Effects.Impact["sbpullbeam"] = { Effect = (customPath or path) .. "/effects/sbpullbeam_hit2.lua", Projectile = { Count = 1, Type = "vacuum" .. saveName, StdDev = 0 }, Splash = false, Terminate = true, KeepLifespan = true, PosT = 1, Offset = 0 }
+	projectile.Effects.Impact["sbpullbeam"] = { Effect = (customPath or path) .. "/effects/sbpullbeam_hit2.lua", Projectile = { Count = 1, Type = "vacuum" .. saveName, StdDev = 0 }, Splash = false, Terminate = true, KeepLifespan = true, KeepHitpointLoss = true, PosT = 1, Offset = 0 }
 
 	local vacuumProjectile = DeepCopy(projectile)
 	vacuumProjectile.SaveName = "vacuum" .. saveName
@@ -32,6 +32,10 @@ function MakeVacuumVersion(saveName, trailEffect, impact, splashforce, customPat
 	vacuumProjectile.TrailEffect_halloween = nil
 	vacuumProjectile.TrailEffect_christmas = nil
 	table.insert(Projectiles, vacuumProjectile)
+	
+	SimpleProjectileConversion('sbpullbeam', "flaming" .. saveName, "vacuum" .. saveName, nil)
+	SimpleProjectileConversion('sbpullbeam', "emp_beam" .. saveName, "vacuum" .. saveName, nil)
+	SimpleProjectileConversion('sbpullbeam', "drunk" .. saveName, "vacuum" .. saveName, nil)
 end
 
 --[[ 
